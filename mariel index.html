@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NBF Connect - Profile Overview</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f1c0d2;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Decorative background shapes */
+    .deco-shape {
+      position: absolute;
+      border-radius: 50px;
+      opacity: 0.6;
+      z-index: 0;
+    }
+    .shape-1 { width: 180px; height: 24px; background: #b3838a; top: 60px; left: -40px; transform: rotate(35deg); }
+    .shape-2 { width: 160px; height: 20px; background: #faa5bf; top: 80px; left: 120px; transform: rotate(35deg); }
+    .shape-3 { width: 200px; height: 26px; background: hsl(0, 50%, 76%); bottom: 100px; right: -30px; transform: rotate(-35deg); }
+    .shape-4 { width: 150px; height: 18px; background: #ebc0ce; bottom: 140px; right: 80px; transform: rotate(-35deg); }
+    .shape-5 { width: 120px; height: 16px; background: #b44545; bottom: 60px; right: 200px; transform: rotate(-35deg); }
+    .shape-6 { width: 100px; height: 14px; background: #b15665; bottom: 40px; left: 60px; transform: rotate(35deg); }
+
+    /* Main container */
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Simple info card (About Me / Garden) ── */
+    .card {
+      background: #fff;
+      border-radius: 8px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    .card h1 {
+      font-size: 22px;
+      color: #6a2a5b;
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      font-size: 16px;
+      color: #8d1734;
+      margin: 16px 0 8px;
+    }
+    .card h3 {
+      font-size: 14px;
+      color: #555;
+      margin: 14px 0 6px;
+    }
+    .card p {
+      font-size: 13px;
+      color: #444;
+      line-height: 1.6;
+      margin-bottom: 8px;
+    }
+    .card ul, .card ol {
+      padding-left: 20px;
+      font-size: 13px;
+      color: #444;
+      line-height: 1.8;
+    }
+    .card img {
+      width: 100%;
+      max-width: 320px;
+      border-radius: 8px;
+      margin: 10px 0;
+      display: block;
+    }
+    .card a {
+      color: #b44599;
+      font-size: 13px;
+      text-decoration: none;
+    }
+    .card a:hover { text-decoration: underline; }
+
+    /* ── Header bar ── */
+    .header {
+      background: #1a1a1a;
+      color: #8d1734;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 24px;
+      border-radius: 8px 8px 0 0;
+    }
+    .header-left { display: flex; align-items: center; gap: 20px; }
+    .logo { font-size: 16px; font-weight: 700; letter-spacing: 1px; }
+    .logo span { font-weight: 400; color: #dbafb2; }
+    .logo small { display: block; font-size: 9px; font-weight: 400; color: #aaa; letter-spacing: 0.5px; text-transform: uppercase; }
+    .divider { color: #f58d9f; }
+    .page-title { font-size: 14px; color: #d16edf; font-weight: 500; }
+    .header-right { display: flex; align-items: center; gap: 16px; }
+    .user-info-header { text-align: right; }
+    .user-info-header .name { font-size: 12px; font-weight: 600; }
+    .user-info-header .last-login { font-size: 10px; color: #d06efd; }
+    .avatar-small { width: 32px; height: 32px; border-radius: 50%; background: #d261e0; overflow: hidden; border: 2px solid #804e7b; }
+    .avatar-small img { width: 100%; height: 100%; object-fit: cover; }
+    .icon-btn { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #fff; font-size: 18px; border-radius: 4px; transition: background 0.2s; }
+    .icon-btn:hover { background: rgba(234,142,247,0.1); }
+
+    /* ── Hero banner ── */
+    .hero-banner { width: 100%; height: 180px; background: linear-gradient(135deg, #9a55a3 0%, #6a8a8a 100%); position: relative; overflow: hidden; }
+    .hero-banner img { width: 100%; height: 100%; object-fit: cover; opacity: 0.85; }
+
+    /* ── Profile card ── */
+    .profile-card { background: #f5f5f5; padding: 0 40px 40px; position: relative; border-radius: 0 0 8px 8px; }
+    .profile-header { display: flex; align-items: flex-start; justify-content: space-between; padding-top: 16px; }
+    .avatar-section { display: flex; align-items: flex-start; gap: 20px; margin-top: -50px; }
+    .avatar-large { width: 100px; height: 100px; border-radius: 50%; background: #ddd; overflow: hidden; border: 4px solid #f5f5f5; box-shadow: 0 2px 8px rgba(207,127,197,0.1); position: relative; }
+    .avatar-large img { width: 100%; height: 100%; object-fit: cover; }
+    .edit-icon { position: absolute; bottom: 4px; right: 4px; width: 22px; height: 22px; background: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #555; box-shadow: 0 1px 4px rgba(0,0,0,0.15); cursor: pointer; }
+    .profile-info { padding-top: 16px; }
+    .profile-name { font-size: 20px; font-weight: 600; color: #333; margin-bottom: 4px; }
+    .profile-stats { font-size: 12px; color: #544355; }
+    .profile-stats span { color: #f8afe8; cursor: pointer; }
+    .save-btn { padding: 8px 20px; border: 1px solid #0a0a0a; color: #ab54ce; background: transparent; border-radius: 20px; font-size: 13px; cursor: pointer; transition: all 0.2s; margin-top: 10px; }
+    .save-btn:hover { background: #da93f0; color: #fff; }
+
+    /* ── Form section ── */
+    .form-section { margin-top: 30px; }
+    .section-title { font-size: 14px; font-weight: 600; color: #888; margin-bottom: 20px; text-transform: capitalize; }
+    .form-row { display: flex; gap: 24px; margin-bottom: 20px; }
+    .form-group { flex: 1; }
+    .form-group label { display: block; font-size: 11px; font-weight: 600; color: #888; margin-bottom: 6px; text-transform: capitalize; }
+    .form-group input { width: 100%; padding: 10px 12px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; color: #555; background: #fff; outline: none; transition: border-color 0.2s; }
+    .form-group input:focus { border-color: #b08ed8; }
+    .form-group input::placeholder { color: #bbb; }
+
+    /* ── Video ── */
+    .form-section video { border-radius: 8px; max-width: 100%; display: block; margin-top: 8px; }
+
+    /* ── Feedback button ── */
+    .feedback-btn { position: fixed; right: 0; top: 50%; transform: translateY(-50%) rotate(-90deg); transform-origin: right center; background: #d2a1ff; color: #fff; padding: 8px 16px; font-size: 12px; font-weight: 600; cursor: pointer; border: none; border-radius: 4px 4px 0 0; z-index: 100; letter-spacing: 0.5px; }
+    .feedback-btn:hover { background: #b67fe2; }
+
+    /* ── Responsive ── */
+    @media (max-width: 640px) {
+      .container { margin: 20px; }
+      .form-row { flex-direction: column; gap: 16px; }
+      .profile-header { flex-direction: column; align-items: center; text-align: center; }
+      .avatar-section { flex-direction: column; align-items: center; margin-top: -40px; }
+      .profile-info { padding-top: 8px; }
+      .save-btn { margin-top: 16px; }
+      .header { flex-wrap: wrap; gap: 8px; }
+      .header-right { gap: 10px; }
+      .user-info-header { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Decorative background shapes -->
+  <div class="deco-shape shape-1"></div>
+  <div class="deco-shape shape-2"></div>
+  <div class="deco-shape shape-3"></div>
+  <div class="deco-shape shape-4"></div>
+  <div class="deco-shape shape-5"></div>
+  <div class="deco-shape shape-6"></div>
+
+  <!-- Feedback button -->
+  <button class="feedback-btn">Feedback</button>
+
+  <div class="container">
+
+    <!-- ── 1. About Me card ── -->
+    <div class="card">
+      <h1>My Personal Profile</h1>
+
+      <img src="photo/picture (1).jpg" alt="My Photo">
+
+      <h2>About Me</h2>
+      <p>Hello! My name is Mariel Sultan. I am a Grade 12 Marigold student.</p>
+      <p>17 years old, living in riverside.</p>
+
+      <h2>My Hobbies</h2>
+      <ul>
+        <li>Playing Mobile Legends</li>
+      </ul>
+
+      <h2>Social Media</h2>
+      <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer">TikTok</a>
+    </div>
+
+    <!-- ── 2. School Garden card ── -->
+    <div class="card">
+      <h2>The Random Garden in School</h2>
+
+      <img src="photo/picture (4).jpg" alt="School Garden View">
+
+      <p><b>My Reflection:</b></p>
+      <p>
+        The random garden in our school may look simple, but it shows creativity and effort.
+        Using recycled materials makes it unique and meaningful.
+        It reminds me that even small and simple things can bring beauty and life to our surroundings.
+      </p>
+
+      <h3>Things Visible in the Photo</h3>
+      <ul>
+        <li>Painted tires used as plant containers</li>
+        <li>White stones placed around the plants for decoration</li>
+        <li>Soil/ground area with some grass patches</li>
+      </ul>
+
+      <h3>Events Related to the Photo</h3>
+      <ol>
+        <li>Gardening activity (planting and arranging plants)</li>
+        <li>Clean-up drive (fixing and organizing the area)</li>
+        <li>Recycling project (using tires and bottles)</li>
+        <li>School project or performance task</li>
+        <li>Watering and caring for plants</li>
+      </ol>
+    </div>
+
+    <!-- ── NBF Connect Profile ── -->
+
+    <!-- Header -->
+    <div class="header">
+      <div class="header-left">
+        <div class="logo">
+          NBF <span>CONNECT</span>
+          <small>Connecting Minds</small>
+        </div>
+        <span class="divider">|</span>
+        <span class="page-title">PROFILE</span>
+      </div>
+      <div class="header-right">
+        <div class="user-info-header">
+          <div class="name">Mariel Sultan</div>
+          <div class="last-login">New Login: June 25, 2026</div>
+        </div>
+        <div class="avatar-small">
+          <img src="photo/picture (3).jpg" alt="Mariel Sultan" />
+        </div>
+        <div class="icon-btn">☰</div>
+        <div class="icon-btn">G</div>
+      </div>
+    </div>
+
+    <!-- Hero Banner -->
+    <div class="hero-banner">
+      <img src="photo/picture (2).jpg" alt="Banner" />
+    </div>
+
+    <!-- Profile Card -->
+    <div class="profile-card">
+      <div class="profile-header">
+        <div class="avatar-section">
+          <div class="avatar-large">
+            <img src="photo/picture (3).jpg" alt="Mariel Sultan" />
+            <div class="edit-icon">✎</div>
+          </div>
+          <div class="profile-info">
+            <div class="profile-name">Mariel Sultan</div>
+            <div class="profile-stats">
+              <span>52,000 followers</span> · <span>0 following</span>
+            </div>
+          </div>
+        </div>
+        <button class="save-btn">Save changes</button>
+      </div>
+
+      <!-- Personal Details Form -->
+      <div class="form-section">
+        <div class="section-title">Personal details</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First name</label>
+            <input type="text" value="Mariel" />
+          </div>
+          <div class="form-group">
+            <label>Last name</label>
+            <input type="text" value="Sultan" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Mobile number</label>
+            <input type="text" value="09977228551" />
+          </div>
+          <div class="form-group">
+            <label>Email ID</label>
+            <input type="email" value="sultanmariel7@gmail.com" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Gender</label>
+            <input type="text" value="Female" />
+          </div>
+          <div class="form-group"></div>
+        </div>
+      </div>
+
+      <!-- My Video -->
+      <div class="form-section">
+        <div class="section-title">My Video</div>
+        <video width="400" controls>
+          <source src="video/vid.mp4" type="video/mp4">
+          Your browser does not support video.
+        </video>
+      </div>
+
+    </div><!-- end .profile-card -->
+
+  </div><!-- end .container -->
+
+</body>
+</html>
